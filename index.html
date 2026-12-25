@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guess the Number</title>
+<style>body{font:1.1rem system-ui,sans-serif;max-width:24rem;margin:auto;padding:2rem}input,button{font:inherit;padding:.5rem}</style></head><body>
+<h1>Guess the Number</h1>
+<p>Pick a whole number from 1 to 100.</p>
+<input id="n" type="number" min="1" max="100" aria-label="Your guess">
+<button id="go">Guess</button> <button id="new">New game</button>
+<p id="out" aria-live="polite"></p>
+<script>
+let secret, tries, over;
+const $ = id => document.getElementById(id);
+function reset(){ secret = 1 + Math.floor(Math.random()*100); tries = 0; over = false; $('n').value=''; $('out').textContent=''; }
+function guess(){
+  if (over) return;
+  const n = Number($('n').value);
+  if (!Number.isInteger(n) || n < 1 || n > 100) { $('out').textContent = 'Type a whole number from 1 to 100.'; return; }
+  tries++;
+  over = n === secret;
+  $('out').textContent = over ? `Correct! Attempts: ${tries}` : n < secret ? 'Too low.' : 'Too high.';
+}
+$('go').onclick = guess; $('new').onclick = reset;
+$('n').onkeydown = e => { if (e.key === 'Enter') guess(); };
+reset();
+</script></body></html>
